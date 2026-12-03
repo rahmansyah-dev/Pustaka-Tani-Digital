@@ -91,11 +91,12 @@ p.intro{color:var(--abu);margin-bottom:16px}
 .tab-banner{
   position:relative;border-radius:20px;padding:26px 20px;margin-bottom:20px;color:#fff;overflow:hidden;
   background-color:var(--hijau-tua); /* cadangan jika gambar gagal dimuat */
-  background-image:var(--bg);background-size:cover;background-position:center;
+  background-image:var(--bg);background-size:cover;
+  background-position:var(--pos,center); /* posisi fokus gambar, atur per banner lewat --pos */
 }
 .tab-banner::before{
   content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(135deg,rgba(13,71,55,.92) 0%,rgba(13,71,55,.72) 100%);
+  background:var(--overlay,linear-gradient(135deg,rgba(13,71,55,.92) 0%,rgba(13,71,55,.72) 100%)); /* overlay bisa diganti per banner lewat --overlay */
 }
 .tab-banner-content{position:relative;z-index:2}
 .tab-banner h2{color:#fff;font-size:22px;margin-bottom:6px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
@@ -178,8 +179,8 @@ footer small{display:block;font-size:12px}
 
 <!-- ============ TAB 1: BERANDA ============ -->
 <section id="beranda" class="tab aktif" role="tabpanel">
-  <!-- BANNER LATAR BERANDA: ganti URL gambar pada --bg di bawah (disarankan lebar 800 px ke atas) -->
-  <div class="tab-banner hero" style="--bg:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=800&amp;q=80');">
+  <!-- BANNER LATAR BERANDA: foto dokumentasi. Ganti nama file pada --bg; --pos = titik fokus gambar; --overlay = gradien penutup agar teks terbaca -->
+  <div class="tab-banner hero" style="--bg:url('dokumentasi-tani.jpg');--pos:center 68%;--overlay:linear-gradient(90deg,rgba(13,71,55,.94) 0%,rgba(13,71,55,.78) 60%,rgba(13,71,55,.55) 100%);">
     <div class="tab-banner-content">
       <h2>Panduan hama dan pertanian, ada di genggaman Bapak/Ibu Tani.</h2>
       <p>Program pengabdian mahasiswa Universitas Negeri Malang untuk membantu petani desa mengenali hama, meracik pestisida nabati, dan menghubungi toko/kios tani terdekat dengan cepat.</p>
@@ -347,8 +348,8 @@ footer small{display:block;font-size:12px}
 
 <!-- ============ TAB 4: BUKU TELEPON DESA ============ -->
 <section id="kontak" class="tab" role="tabpanel">
-  <!-- BANNER LATAR KONTAK: ganti URL gambar pada --bg di bawah (disarankan lebar 800 px ke atas) -->
-  <div class="tab-banner" style="--bg:url('https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&amp;fit=crop&amp;w=800&amp;q=80');">
+  <!-- BANNER LATAR KONTAK: foto dokumentasi. Ganti nama file pada --bg; --pos = titik fokus gambar; --overlay = gradien penutup -->
+  <div class="tab-banner" style="--bg:url('dokumentasi-tani.jpg');--pos:center 68%;--overlay:linear-gradient(90deg,rgba(13,71,55,.94) 0%,rgba(13,71,55,.78) 60%,rgba(13,71,55,.55) 100%);">
     <div class="tab-banner-content">
       <h2>Buku Telepon Desa</h2>
       <p>Ketuk tombol untuk menanyakan stok pupuk, benih, dan obat tanaman langsung lewat WhatsApp dengan toko pertanian mitra.</p>
@@ -381,6 +382,13 @@ footer small{display:block;font-size:12px}
       <a class="btn blok" href="https://wa.me/6281233155559?text=Halo%20Toko%20Pertanian%20Sri%20Tani%2C%20saya%20ingin%20menanyakan%20harga%20dan%20stok%20obat%20tanaman." target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
     </div>
 
+  </div>
+
+  <!-- KARTU DOKUMENTASI: ganti src (dokumentasi-tani.jpg) dan teks keterangan sesuai kebutuhan -->
+  <div class="kartu" style="margin-top:12px">
+    <h3>Dokumentasi Pengabdian Lapangan</h3>
+    <img src="dokumentasi-tani.jpg" alt="Tim mahasiswa dan petani mitra memegang poster QR Code Pustaka Tani Digital Desa" loading="lazy" onerror="this.style.display='none'" style="width:100%; height:auto; max-height:420px; object-fit:cover; object-position:center 60%; border-radius:12px; margin:10px 0;">
+    <p style="color:var(--abu);font-size:14px">Sosialisasi dan penyerahan poster QR Code Pustaka Tani Digital Desa bersama petani mitra di lapangan.</p>
   </div>
 </section>
 
